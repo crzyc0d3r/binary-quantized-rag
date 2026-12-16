@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="511" height="968" viewBox="0 0 511 968" role="img" aria-labelledby="title description">
+  <title id="title">Binary Quantized RAG · Architecture and data flow</title>
+  <desc id="description">Text / Markdown / PDF → LlamaIndex reader and sentence splitter. LlamaIndex reader and sentence splitter → BGE embeddings via HuggingFaceEmbedding. BGE embeddings via HuggingFaceEmbedding → Strictly positive sign bits / packbits. Strictly positive sign bits / packbits → Milvus BINARY_VECTOR / BIN_FLAT. Question → BGE embeddings via HuggingFaceEmbedding. Milvus BINARY_VECTOR / BIN_FLAT → Top-k Hamming matches with source labels. Top-k Hamming matches with source labels → Groq model via LlamaIndex. Question → Groq model via LlamaIndex. Groq model via LlamaIndex → Evidence-cited answer in Streamlit.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-branch" class="glyph"><circle cx="12" cy="8" r="5"/><circle cx="12" cy="40" r="5"/><circle cx="36" cy="8" r="5"/><path d="M12 13v22m24-22c0 21-24 3-24 22"/></g>
+    <g id="i-chip" class="glyph"><rect x="9" y="9" width="30" height="30" rx="5"/><path d="M17 17h14v14H17ZM17 3v6m14-6v6m-14 30v6m14-6v6M3 17h6m-6 14h6m30-14h6m-6 14h6"/></g>
+    <g id="i-doc" class="glyph"><path d="M10 4h19l9 9v31H10zM28 4v11h10M16 22h15M16 29h15M16 36h9"/></g>
+    <g id="i-graph" class="glyph"><path d="m12 13 13 11-14 12m14-12 11-15M25 24l12 11"/><circle cx="10" cy="11" r="6"/><circle cx="25" cy="24" r="6"/><circle cx="38" cy="8" r="5"/><circle cx="9" cy="38" r="5"/><circle cx="39" cy="37" r="6"/></g>
+    <g id="i-grid" class="glyph"><rect x="5" y="5" width="38" height="38" rx="5"/><path d="M5 17h38M5 30h38M18 5v38m13-38v38"/></g>
+    <g id="i-join" class="glyph"><circle cx="10" cy="8" r="5"/><circle cx="24" cy="40" r="5"/><circle cx="38" cy="8" r="5"/><path d="M10 13c0 12 14 7 14 22m14-22c0 12-14 7-14 22"/></g>
+    <g id="i-rank" class="glyph"><path d="M6 9h36M6 24h26M6 39h15" stroke-width="6"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="509" height="966" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M139,68.26 C139,77.73 139,88.27 139,98.55" class="edge-bg"/><path d="M139,68.26 C139,77.73 139,88.27 139,98.55" class="edge"/><polygon class="arrow" points="142.6,98.54 139,108.84 135.39,98.54"/></g>
+    <g class="gray"><path d="M154.68,189.33 C158.87,199.29 163.47,210.23 167.9,220.77" class="edge-bg"/><path d="M154.68,189.33 C158.87,199.29 163.47,210.23 167.9,220.77" class="edge"/><polygon class="arrow" points="171.18,219.29 171.85,230.18 164.53,222.08"/></g>
+    <g class="gray"><path d="M189,310.33 C189,319.97 189,330.51 189,340.72" class="edge-bg"/><path d="M189,310.33 C189,319.97 189,330.51 189,340.72" class="edge"/><polygon class="arrow" points="192.6,340.58 189,350.88 185.39,340.58"/></g>
+    <g class="gray"><path d="M189.31,431.33 C189.39,440.97 189.48,451.51 189.57,461.72" class="edge-bg"/><path d="M189.31,431.33 C189.39,440.97 189.48,451.51 189.57,461.72" class="edge"/><polygon class="arrow" points="193.17,461.55 189.65,471.88 185.96,461.61"/></g>
+    <g class="gray"><path d="M327.01,185.46 C306.6,198.11 283.05,212.71 261.24,226.23" class="edge-bg"/><path d="M327.01,185.46 C306.6,198.11 283.05,212.71 261.24,226.23" class="edge"/><polygon class="arrow" points="263.33,229.17 252.68,231.53 259.54,223.04"/></g>
+    <g class="gray"><path d="M190.63,552.34 C190.79,561.97 190.97,572.51 191.14,582.73" class="edge-bg"/><path d="M190.63,552.34 C190.79,561.97 190.97,572.51 191.14,582.73" class="edge"/><polygon class="arrow" points="194.74,582.52 191.31,592.88 187.53,582.64"/></g>
+    <g class="gray"><path d="M221.48,673.34 C229.88,683.97 239.15,695.71 247.98,706.89" class="edge-bg"/><path d="M221.48,673.34 C229.88,683.97 239.15,695.71 247.98,706.89" class="edge"/><polygon class="arrow" points="250.63,704.42 254.18,714.73 244.97,708.88"/></g>
+    <g class="gray"><path d="M381,185.39 C381,231.75 381,318.25 381,392.01 381,392.01 381,392.01 381,515.01 381,586.33 382.74,608.19 353,673.01 347.59,684.79 340.08,696.3 332.04,706.8" class="edge-bg"/><path d="M381,185.39 C381,231.75 381,318.25 381,392.01 381,392.01 381,392.01 381,515.01 381,586.33 382.74,608.19 353,673.01 347.59,684.79 340.08,696.3 332.04,706.8" class="edge"/><polygon class="arrow" points="334.93,708.96 325.65,714.7 329.33,704.42"/></g>
+    <g class="gray"><path d="M286,794.34 C286,803.98 286,814.52 286,824.73" class="edge-bg"/><path d="M286,794.34 C286,803.98 286,814.52 286,824.73" class="edge"/><polygon class="arrow" points="289.6,824.59 286,834.89 282.39,824.59"/></g>
+    <g class="ink"><rect class="node" x="0" y="0" width="278" height="68" rx="14"/><circle class="well" cx="31" cy="34" r="20"/><use xlink:href="#i-doc" transform="translate(17.8,20.8) scale(.55)"/><text x="160" y="40" class="main">Text / Markdown / PDF</text></g>
+    <g class="blue"><rect class="node" x="1.5" y="113" width="275" height="76" rx="14"/><circle class="well" cx="32.5" cy="151" r="20"/><use xlink:href="#i-branch" transform="translate(19.3,137.8) scale(.55)"/><text x="160" y="145.5" class="main">LlamaIndex reader and</text><text x="160" y="168.5" class="main">sentence splitter</text></g>
+    <g class="violet"><rect class="node" x="44" y="234" width="290" height="76" rx="14"/><circle class="well" cx="75" cy="272" r="20"/><use xlink:href="#i-graph" transform="translate(61.8,258.8) scale(.55)"/><text x="210" y="266.5" class="main">BGE embeddings via</text><text x="210" y="289.5" class="main">HuggingFaceEmbedding</text></g>
+    <g class="green"><rect class="node" x="38.5" y="355.01" width="301" height="76" rx="14"/><circle class="well" cx="69.5" cy="393.01" r="20"/><use xlink:href="#i-join" transform="translate(56.3,379.81) scale(.55)"/><text x="210" y="387.51" class="main">Strictly positive sign bits /</text><text x="210" y="410.51" class="main">packbits</text></g>
+    <g class="green"><rect class="node" x="41" y="476.01" width="298" height="76" rx="14"/><circle class="well" cx="72" cy="514.01" r="20"/><use xlink:href="#i-grid" transform="translate(58.8,500.81) scale(.55)"/><text x="211" y="508.51" class="main">Milvus BINARY_VECTOR /</text><text x="211" y="531.51" class="main">BIN_FLAT</text></g>
+    <g class="ink"><rect class="node" x="303.5" y="117" width="155" height="68" rx="14"/><circle class="well" cx="334.5" cy="151" r="20"/><use xlink:href="#i-doc" transform="translate(321.3,137.8) scale(.55)"/><text x="402" y="157" class="main">Question</text></g>
+    <g class="green"><rect class="node" x="44" y="597.01" width="296" height="76" rx="14"/><circle class="well" cx="75" cy="635.01" r="20"/><use xlink:href="#i-rank" transform="translate(61.8,621.81) scale(.55)"/><text x="213" y="629.51" class="main">Top-k Hamming matches</text><text x="213" y="652.51" class="main">with source labels</text></g>
+    <g class="violet"><rect class="node" x="181" y="718.02" width="210" height="76" rx="14"/><circle class="well" cx="212" cy="756.02" r="20"/><use xlink:href="#i-chip" transform="translate(198.8,742.82) scale(.55)"/><text x="307" y="750.52" class="main">Groq model via</text><text x="307" y="773.52" class="main">LlamaIndex</text></g>
+    <g class="ink"><rect class="node" x="140.5" y="839.02" width="291" height="76" rx="14"/><circle class="well" cx="171.5" cy="877.02" r="20"/><use xlink:href="#i-wave" transform="translate(158.3,863.82) scale(.55)"/><text x="307" y="871.52" class="main">Evidence-cited answer in</text><text x="307" y="894.52" class="main">Streamlit</text></g>
+  </g>
+</svg>
