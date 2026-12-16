@@ -12,18 +12,7 @@ Binary quantization loses information and can reduce retrieval quality. BIN_FLAT
 is exact Hamming search, with linear scan cost; this project does not claim a
 particular latency or demonstrate a 36-million-vector deployment.
 
-```mermaid
-flowchart LR
-  D[Text / Markdown / PDF] --> L[LlamaIndex reader and sentence splitter]
-  L --> E[BGE embeddings via HuggingFaceEmbedding]
-  E --> B[Strictly positive sign bits / packbits]
-  B --> M[Milvus BINARY_VECTOR / BIN_FLAT]
-  Q[Question] --> E
-  M --> H[Top-k Hamming matches with source labels]
-  H --> G[Groq model via LlamaIndex]
-  Q --> G
-  G --> A[Evidence-cited answer in Streamlit]
-```
+![Binary Quantized RAG · Architecture and data flow](docs/architecture.svg)
 
 ## Code map
 
@@ -43,7 +32,7 @@ Python version. Tested here on Python 3.13 with NumPy 2.5.4.
 
 ```powershell
 python -m venv .venv
-.venv\Scripts\Activate.ps1
+.\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt -r requirements-test.txt
 python demo.py
 python -m unittest -v
